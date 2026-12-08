@@ -19,15 +19,15 @@ pipeline {
             steps{
               script{
                 if(env.OS == 'Ubuntu')
-                  sh 'sudo apt install flex bison doxygen texinfo -y'
+                  sh 'sudo apt install flex bison doxygen -y'
                 if(env.OS == 'macOS')
                   sh 'brew install automake libtool'
                 if(env.OS == 'CentOS')
-                  sh 'sudo yum install gmp-devel flex bison doxygen texinfo -y'
+                  sh 'sudo yum install gmp-devel flex bison doxygen -y'
                 if(env.OS == 'fedora')
-                  sh 'sudo dnf install gmp-devel flex doxygen texinfo -y'
+                  sh 'sudo dnf install gmp-devel flex doxygen -y'
                 if(env.OS == 'Debian')
-                  sh 'sudo apt install autoconf libtool libgmp-dev make flex bison doxygen texinfo -y'
+                  sh 'sudo apt install autoconf libtool libgmp-dev make flex bison doxygen -y'
               }
             }
           }

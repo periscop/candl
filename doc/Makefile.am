@@ -42,10 +42,26 @@ MAINTAINERCLEANFILES	= Makefile.in
 
 EXTRA_DIST		=			\
 	htmldoc.tar.gz				\
-	candl.pdf
+	candl.texi
 
+# The texinfo manual is not built by default so that texinfo (and TeX for the
+# PDF) is needed only to build the documentation: use "make info" or
+# "make pdf".
+TEXI2PDF		= texi2pdf
 
-info_TEXINFOS		= candl.texi
+info-local: candl.info
+pdf-local: candl.pdf
+
+candl.info: $(srcdir)/candl.texi
+	$(MAKEINFO) -o $@ $(srcdir)/candl.texi
+
+candl.pdf: $(srcdir)/candl.texi
+	$(TEXI2PDF) --tidy -o $@ $(srcdir)/candl.texi
+
+CLEANFILES		= candl.info candl.pdf
+
+clean-local:
+	-rm -rf candl.t2d
 
 DOCDIR			= htmldoc
 DOXYFILE		= Doxyfile
